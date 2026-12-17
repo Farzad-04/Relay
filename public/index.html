@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101412">
+    <title>Relay | HTTP server</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Relay home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>relay<span class="brand-dot">.</span></span>
+        </a>
+        <div class="server-state">
+          <span class="state-light" id="state-light"></span>
+          <span id="server-state" role="status">Checking server</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow"><span class="eyebrow-line"></span> C++ HTTP SERVER</p>
+          <h1>Small server.<br><span>Real traffic.</span></h1>
+          <p class="hero-copy">
+            A hands-on window into sockets, worker threads, and the requests
+            moving through them. Send one request or run a small concurrency test.
+          </p>
+          <div class="hero-meta">
+            <span><span class="meta-dot"></span> HTTP/1.1</span>
+            <span class="meta-divider"></span>
+            <span>Bounded thread pool</span>
+            <span class="meta-divider"></span>
+            <span>Static files</span>
+          </div>
+        </section>
+
+        <section class="workbench" aria-label="HTTP workbench">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / REQUEST WORKBENCH</p>
+              <h2>Talk to the server.</h2>
+            </div>
+            <span class="section-note">Same-origin requests</span>
+          </div>
+
+          <form id="request-form" class="request-bar">
+            <label class="sr-only" for="method">HTTP method</label>
+            <select id="method" name="method">
+              <option>GET</option>
+              <option>HEAD</option>
+            </select>
+            <label class="sr-only" for="path">Request path</label>
+            <input id="path" name="path" type="text" value="/" autocomplete="off" spellcheck="false">
+            <button class="button button-primary" type="submit">
+              <span>Send request</span><span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <div class="response-panel">
+            <div class="response-topline">
+              <div class="response-label"><span class="terminal-icon">›_</span> RESPONSE</div>
+              <div class="response-summary" id="response-summary">Ready when you are</div>
+            </div>
+            <pre class="response-body" id="response-body" aria-live="polite">Choose a method and path, then send a request to inspect the response.</pre>
+            <div class="response-footer">
+              <span id="response-type">CONTENT TYPE <b>—</b></span>
+              <span id="response-size">BODY SIZE <b>—</b></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="benchmark" aria-label="Concurrency benchmark">
+          <div class="benchmark-copy">
+            <p class="eyebrow">02 / CONCURRENCY CHECK</p>
+            <h2>Put it under<br>some pressure.</h2>
+            <p>
+              Fire concurrent browser requests and see how quickly this server
+              responds. A lightweight demo—not a replacement for the CLI benchmark.
+            </p>
+          </div>
+          <div class="benchmark-card">
+            <div class="benchmark-controls">
+              <label for="request-count">TOTAL REQUESTS</label>
+              <select id="request-count">
+                <option value="40">40 requests</option>
+                <option value="100" selected>100 requests</option>
+                <option value="250">250 requests</option>
+              </select>
+              <label for="concurrency">IN FLIGHT</label>
+              <select id="concurrency">
+                <option value="4">4 at a time</option>
+                <option value="8" selected>8 at a time</option>
+                <option value="16">16 at a time</option>
+              </select>
+              <button class="button button-secondary" id="benchmark-button" type="button">
+                Run check <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="benchmark-results" id="benchmark-results" aria-live="polite">
+              <div><strong id="benchmark-throughput">—</strong><span>REQUESTS / SEC</span></div>
+              <div><strong id="benchmark-latency">—</strong><span>ELAPSED</span></div>
+              <div><strong id="benchmark-success">—</strong><span>SUCCEEDED</span></div>
+            </div>
+            <p class="benchmark-footnote" id="benchmark-note">
+              Uses the current page’s origin and requests <code>/</code>. Browser and network overhead affect results.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>BUILT WITH C++17 · POSIX SOCKETS · <code>std::thread</code></span>
+        <span>LOCAL SERVER, LIVE RESPONSES</span>
+      </footer>
+    </div>
+  </body>
+</html>
